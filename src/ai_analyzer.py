@@ -1,7 +1,6 @@
 def analyze_lead(lead):
     """
     Mock AI analysis.
-    This will later be replaced with the OpenAI API.
     """
 
     score = lead["Lead Score"]
@@ -21,7 +20,15 @@ def analyze_lead(lead):
         "Verified Signals": "Industry and scoring data",
         "Inferred Signals": "Potential growth opportunity",
         "Missing Information": "Advertising budget",
-        "LinkedIn Message": f"Hi {lead['Contact Name']}, I'd love to connect and discuss how TARC can help your business.",
-        "Follow-up Message": "Just following up on my previous message.",
-        "Cold Email": f"Hello {lead['Company Name']}, I would love to introduce TARC's services."
+
+        "LinkedIn Message":
+            f"Hello, I'd love to connect and discuss how TARC can help {lead['Company Name']}.",
+
+        "Follow-up Message":
+            f"Just following up regarding {lead['Company Name']}.",
+
+        "Cold Email":
+            f"Hello {lead['Company Name']}, I would love to introduce TARC's services."
+
     }
+

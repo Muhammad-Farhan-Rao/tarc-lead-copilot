@@ -4,9 +4,10 @@ REQUIRED_COLUMNS = [
     "Company Name",
     "Industry",
     "Contact Role",
-    "Recent Activity",
-    "Playable Ads Signal",
-    "WebGL Signal"
+    "Website",
+    "LinkedIn URL",
+    "Reason Relevant",
+    "Recommended TARC Service"
 ]
 
 
@@ -18,7 +19,10 @@ def clean_data(file_path):
     try:
         print("\nReading CSV file...")
 
-        df = pd.read_csv(file_path)
+        try:
+            df = pd.read_csv(file_path, encoding="utf-8")
+        except UnicodeDecodeError:
+            df = pd.read_csv(file_path, encoding="cp1252")
         print(df.columns.tolist())
 
         # Check required columns

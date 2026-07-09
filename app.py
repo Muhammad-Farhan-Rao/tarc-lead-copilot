@@ -3,6 +3,9 @@ import matplotlib.pyplot as plt
 import streamlit as st
 import pandas as pd
 
+if "processed_df" not in st.session_state:
+    st.session_state.processed_df = None
+
 from src.data_cleaner import clean_data
 
 # -----------------------------
@@ -27,7 +30,7 @@ Built with:
 • Matplotlib
 
 Developer:
-Rao Farhan
+Muhammad Farhan
 """
 )
 
@@ -53,6 +56,16 @@ uploaded_file = st.file_uploader(
 if uploaded_file is not None:
 
     if st.button("Analyze Leads"):
+        if st.session_state.processed_df is not None:
+            df = st.session_state.processed_df
+
+            # Dashboard
+            # Charts
+            # Search
+            # Filters
+            # Lead Details
+            # Download button
+
 
         # st.write("Button clicked!")
 
@@ -69,184 +82,198 @@ if uploaded_file is not None:
             if df is not None:
                     # Score leads
                 df = process_leads(df)
+                st.session_state.processed_df = df
 
 
             st.success("✅ Analysis Completed Successfully!")
-            # Dashboard Metrics
-            total_leads = len(df)
+if st.session_state.processed_df is not None:
+    df = st.session_state.processed_df
 
-            high_priority = len(
-                df[df["Lead Priority"] == "High Priority"]
-            )
+ # EVERYTHING FROM HERE...
 
-            average_score = round(
-                df["Lead Score"].mean(),
-                1
-            )
+    total_leads = len(df)
 
-            col1, col2, col3 = st.columns(3)
+    high_priority = len(
+        df[df["Lead Priority"] == "High Priority"]
+    )
 
-            with col1:
-                st.metric("📊 Total Leads", total_leads)
+    average_score = round(df["Lead Score"].mean(), 1)
 
-            with col2:
-                st.metric("🔥 High Priority", high_priority)
+    # Dashboard Metrics
+    total_leads = len(df)
 
-            with col3:
-                st.metric("⭐ Average Score", average_score)
+    high_priority = len(
+        df[df["Lead Priority"] == "High Priority"]
+    )
 
-            st.subheader("📊 Lead Priority Distribution")
+    average_score = round(
+        df["Lead Score"].mean(),
+        1
+    )
 
-            priority_counts = df["Lead Priority"].value_counts()
+    col1, col2, col3 = st.columns(3)
 
-            fig, ax = plt.subplots()
+    with col1:
+        st.metric("📊 Total Leads", total_leads)
 
-            ax.bar(
-                priority_counts.index,
-                priority_counts.values
-            )
+    with col2:
+        st.metric("🔥 High Priority", high_priority)
 
-            ax.set_xlabel("Priority")
+    with col3:
+        st.metric("⭐ Average Score", average_score)
 
-            ax.set_ylabel("Number of Leads")
+    st.subheader("📊 Lead Priority Distribution")
 
-            ax.set_title("Lead Priority Distribution")
+    priority_counts = df["Lead Priority"].value_counts()
 
-            st.pyplot(fig)
+    fig, ax = plt.subplots()
 
-            st.subheader("⭐ Lead Score Distribution")
+    ax.bar(
+        priority_counts.index,
+        priority_counts.values
+    )
 
-            fig2, ax2 = plt.subplots()
+    ax.set_xlabel("Priority")
 
-            ax2.hist(
-                df["Lead Score"],
-                bins=5
-            )
+    ax.set_ylabel("Number of Leads")
 
-            ax2.set_xlabel("Lead Score")
+    ax.set_title("Lead Priority Distribution")
 
-            ax2.set_ylabel("Companies")
+    st.pyplot(fig)
 
-            ax2.set_title("Lead Score Distribution")
+    st.subheader("⭐ Lead Score Distribution")
 
-            st.pyplot(fig2)
+    fig2, ax2 = plt.subplots()
 
-            priority_filter = st.selectbox(
+    ax2.hist(
+        df["Lead Score"],
+        bins=5
+    )
 
-                "Filter by Priority",
+    ax2.set_xlabel("Lead Score")
 
-                [
-                    "All",
-                    "High Priority",
-                    "Good Lead",
-                    "Needs More Research",
-                    "Low Priority"
-                ]
-            )
+    ax2.set_ylabel("Companies")
 
-            # -----------------------------
-            # Search
-            # -----------------------------
-            search = st.text_input(
-                "🔍 Search Company Name"
-            )
+    ax2.set_title("Lead Score Distribution")
 
-            filtered_df = df
+    st.pyplot(fig2)
 
-            if priority_filter != "All":
-                filtered_df = filtered_df[
-                    filtered_df["Lead Priority"] == priority_filter
-                    ]
+    priority_filter = st.selectbox(
 
-            if search:
-                filtered_df = filtered_df[
-                    filtered_df["Company Name"]
-                    .str.contains(search, case=False, na=False)
-                ]
+        "Filter by Priority",
 
-            display_columns = [
-                "Company Name",
-                "Lead Score",
-                "Lead Priority",
-                "Recommended Service"
+        [
+            "All",
+            "High Priority",
+            "Good Lead",
+            "Needs More Research",
+            "Low Priority"
+        ]
+    )
+
+    # -----------------------------
+    # Search
+    # -----------------------------
+    search = st.text_input(
+        "🔍 Search Company Name"
+    )
+
+    filtered_df = df
+
+    if priority_filter != "All":
+        filtered_df = filtered_df[
+            filtered_df["Lead Priority"] == priority_filter
             ]
-            st.write(df.columns)
 
-            st.dataframe(filtered_df[display_columns])
+    if search:
+        filtered_df = filtered_df[
+            filtered_df["Company Name"]
+            .str.contains(search, case=False, na=False)
+        ]
 
-            st.subheader("📋 Lead Details")
+    display_columns = [
+        "Company Name",
+        "Lead Score",
+        "Lead Priority",
+        "Recommended Service"
+    ]
+    st.write(df.columns)
 
-            selected_company = st.selectbox(
-                "Select a company",
-                filtered_df["Company Name"]
-            )
+    st.dataframe(filtered_df[display_columns])
 
-            selected_lead = filtered_df[
-                filtered_df["Company Name"] == selected_company
-                ].iloc[0]
+    st.subheader("📋 Lead Details")
 
-            st.markdown("### 🤖 AI Recommendation")
+    selected_company = st.selectbox(
+        "Select a company",
+        filtered_df["Company Name"]
+    )
 
-            st.write(
-                "**Recommended Service:**",
-                selected_lead["Recommended Service"]
-            )
+    selected_lead = filtered_df[
+        filtered_df["Company Name"] == selected_company
+        ].iloc[0]
 
-            st.write(
-                "**Reason:**",
-                selected_lead["Reason"]
-            )
+    st.markdown("### 🤖 AI Recommendation")
 
-            st.write(
-                "**Verified Signals:**",
-                selected_lead["Verified Signals"]
-            )
+    st.write(
+        "**Recommended Service:**",
+        selected_lead["Recommended Service"]
+    )
 
-            st.write(
-                "**Inferred Signals:**",
-                selected_lead["Inferred Signals"]
-            )
+    st.write(
+        "**Reason:**",
+        selected_lead["Reason"]
+    )
 
-            st.write(
-                "**Missing Information:**",
-                selected_lead["Missing Information"]
-            )
+    st.write(
+        "**Verified Signals:**",
+        selected_lead["Verified Signals"]
+    )
 
-            st.markdown("### 💼 Outreach Content")
+    st.write(
+        "**Inferred Signals:**",
+        selected_lead["Inferred Signals"]
+    )
 
-            st.text_area(
-                "LinkedIn Message",
-                selected_lead["LinkedIn Message"],
-                height=120
-            )
+    st.write(
+        "**Missing Information:**",
+        selected_lead["Missing Information"]
+    )
 
-            st.text_area(
-                "Follow-up Message",
-                selected_lead["Follow-up Message"],
-                height=120
-            )
+    st.markdown("### 💼 Outreach Content")
 
-            st.text_area(
-                "Cold Email",
-                selected_lead["Cold Email"],
-                height=180
-            )
+    st.text_area(
+        "LinkedIn Message",
+        selected_lead["LinkedIn Message"],
+        height=120
+    )
 
-            # Save processed data
-            output_file = "data/sample-output.csv"
-            df.to_csv(output_file, index=False)
+    st.text_area(
+        "Follow-up Message",
+        selected_lead["Follow-up Message"],
+        height=120
+    )
 
-            # Download button
-            with open(output_file, "rb") as file:
-                st.download_button(
-                    label="📥 Download Processed CSV",
-                    data=file,
-                    file_name="processed_leads.csv",
-                    mime="text/csv"
-                )
+    st.text_area(
+        "Cold Email",
+        selected_lead["Cold Email"],
+        height=180
+    )
 
-            st.markdown("---")
+    # Save processed data
+    output_file = "data/sample-output.csv"
+    df.to_csv(output_file, index=False)
 
-            st.caption(
-                "Developed by Rao Farhan | AI-Powered Lead Qualification Platform"
-            )
+    # Download button
+    with open(output_file, "rb") as file:
+        st.download_button(
+            label="📥 Download Processed CSV",
+            data=file,
+            file_name="processed_leads.csv",
+            mime="text/csv"
+        )
+
+    st.markdown("---")
+
+    st.caption(
+        "Developed by Muhammad Farhan | AI-Powered Lead Qualification Platform"
+    )
