@@ -4,14 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7f635186-14d3-41a8-b0de-dae818afde1e" name="Changes" comment="">
+    <list default="true" id="7f635186-14d3-41a8-b0de-dae818afde1e" name="Changes" comment="Completed Phase 2 - Lead Research Dataset Builder">
+      <change beforePath="$PROJECT_DIR$/.idea/tarc-lead-copilot.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/tarc-lead-copilot.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/sample-output.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/sample-output.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/uploaded.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/uploaded.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ai_analyzer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ai_analyzer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data_cleaner.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/data_cleaner.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/lead_scorer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/lead_scorer.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,8 +22,25 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Muhammad-Farhan-Rao&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Muhammad-Farhan-Rao/tarc-lead-copilot.git&quot;,
+    &quot;accountId&quot;: &quot;9e3ec704-7e4f-4a9f-800a-2f64d6040f60&quot;
+  }
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
 }</component>
@@ -40,21 +52,22 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python tests.Python tests in ai_analyzer.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in lead_scorer.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python tests.Python tests in test_lead_scorer.py.executor&quot;: &quot;Run&quot;,
-    &quot;Python.app.executor&quot;: &quot;Run&quot;,
-    &quot;Python.data_cleaner.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python tests.Python tests in ai_analyzer.py.executor": "Run",
+    "Python tests.Python tests in lead_scorer.py.executor": "Run",
+    "Python tests.Python tests in test_lead_scorer.py.executor": "Run",
+    "Python.app.executor": "Run",
+    "Python.data_cleaner.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "v2-development",
+    "last_opened_file_path": "E:/tarc-ai-lead-intelligence",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="E:\tarc-lead-copilot" />
@@ -75,6 +88,19 @@
       <option name="presentableId" value="Default" />
       <updated>1783033313675</updated>
     </task>
+    <task id="LOCAL-00001" summary="Completed Phase 2 - Lead Research Dataset Builder">
+      <option name="closed" value="true" />
+      <created>1783593218076</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1783593218076</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Completed Phase 2 - Lead Research Dataset Builder" />
+    <option name="LAST_COMMIT_MESSAGE" value="Completed Phase 2 - Lead Research Dataset Builder" />
   </component>
 </project>
