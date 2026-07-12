@@ -1,3 +1,4 @@
+from src.scoring.engine import explain_score
 from src.dashboard.charts import show_charts
 from src.dashboard.metrics import show_metrics
 from src.processor import process_leads
@@ -150,6 +151,18 @@ if st.session_state.processed_df is not None:
     selected_lead = filtered_df[
         filtered_df["Company Name"] == selected_company
         ].iloc[0]
+    st.markdown("### 📊 Score Breakdown")
+
+    score = explain_score(selected_lead)
+
+    import pandas as pd
+
+    score_df = pd.DataFrame(
+        score.items(),
+        columns=["Factor", "Score"]
+    )
+
+    st.table(score_df)
 
     st.markdown("### 🤖 AI Recommendation")
 
