@@ -1,3 +1,4 @@
+from src.dashboard.tables import show_top_leads
 from src.scoring.engine import explain_score
 from src.dashboard.charts import show_charts
 from src.dashboard.metrics import show_metrics
@@ -98,6 +99,8 @@ if st.session_state.processed_df is not None:
 
     show_charts(df)
 
+    show_top_leads(df)
+
     priority_filter = st.selectbox(
 
         "Filter by Priority",
@@ -169,6 +172,11 @@ if st.session_state.processed_df is not None:
     st.write(
         "**Recommended Service:**",
         selected_lead["Recommended Service"]
+    )
+
+    st.write(
+        "**Lead Status:**",
+        selected_lead["Lead Status"]
     )
 
     st.write(

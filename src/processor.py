@@ -14,6 +14,20 @@ def process_leads(df):
 
     df["Lead Priority"] = df["Lead Score"].apply(get_priority)
 
+    def get_lead_status(score):
+
+        if score >= 90:
+            return "🟢 Ready for Outreach"
+
+        elif score >= 70:
+            return "🟡 Needs More Research"
+
+        return "🔴 Weak Lead"
+
+    df["Lead Status"] = df["Lead Score"].apply(
+        get_lead_status
+    )
+
     analysis = df.apply(analyze_lead, axis=1)
 
     columns = [
