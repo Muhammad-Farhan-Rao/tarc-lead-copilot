@@ -28,7 +28,18 @@ def analyze_lead(lead):
             f"Just following up regarding {lead['Company Name']}.",
 
         "Cold Email":
-            f"Hello {lead['Company Name']}, I would love to introduce TARC's services."
+            f"Hello {lead['Company Name']}, I would love to introduce TARC's services.",
+
+        "Contact Name": "",
+        "Contact Role": "",
+        "Contact LinkedIn": "",
+        "Recent Activity": "",
+        "Current Product/Game": "",
+        "Playable Ads Signal": "",
+        "WebGL/HTML5 Signal": "",
+        "Source URL": "",
+        "Notes": "",
+        "Cold Email Subject": ""
 
     }
 
