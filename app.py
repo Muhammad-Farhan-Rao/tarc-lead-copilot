@@ -1,3 +1,4 @@
+from src.dashboard.metrics import show_metrics
 from src.processor import process_leads
 import matplotlib.pyplot as plt
 import streamlit as st
@@ -91,36 +92,7 @@ if st.session_state.processed_df is not None:
 
  # EVERYTHING FROM HERE...
 
-    total_leads = len(df)
-
-    high_priority = len(
-        df[df["Lead Priority"] == "High Priority"]
-    )
-
-    average_score = round(df["Lead Score"].mean(), 1)
-
-    # Dashboard Metrics
-    total_leads = len(df)
-
-    high_priority = len(
-        df[df["Lead Priority"] == "High Priority"]
-    )
-
-    average_score = round(
-        df["Lead Score"].mean(),
-        1
-    )
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.metric("📊 Total Leads", total_leads)
-
-    with col2:
-        st.metric("🔥 High Priority", high_priority)
-
-    with col3:
-        st.metric("⭐ Average Score", average_score)
+    show_metrics(df)
 
     st.subheader("📊 Lead Priority Distribution")
 

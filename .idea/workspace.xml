@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7f635186-14d3-41a8-b0de-dae818afde1e" name="Changes" comment="Completed Phase 2 - Lead Research Dataset Builder">
-      <change beforePath="$PROJECT_DIR$/.idea/tarc-lead-copilot.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/tarc-lead-copilot.iml" afterDir="false" />
+    <list default="true" id="7f635186-14d3-41a8-b0de-dae818afde1e" name="Changes" comment="Version 2.1 - Project structure initialized">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,11 +96,20 @@
       <option name="project" value="LOCAL" />
       <updated>1783593218076</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Version 2.1 - Project structure initialized">
+      <option name="closed" value="true" />
+      <created>1783812493588</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1783812493588</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Completed Phase 2 - Lead Research Dataset Builder" />
-    <option name="LAST_COMMIT_MESSAGE" value="Completed Phase 2 - Lead Research Dataset Builder" />
+    <MESSAGE value="Version 2.1 - Project structure initialized" />
+    <option name="LAST_COMMIT_MESSAGE" value="Version 2.1 - Project structure initialized" />
   </component>
 </project>
