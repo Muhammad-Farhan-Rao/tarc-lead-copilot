@@ -1,3 +1,4 @@
+from src.lead_intelligence.opportunity_insights import generate_opportunity_insights
 from src.lead_intelligence.executive_summary import generate_executive_summary
 from datetime import datetime
 from src.dashboard.sidebar import show_sidebar
@@ -245,6 +246,15 @@ if st.session_state.processed_df is not None:
         st.error("🔴 Limited Business Opportunity")
 
     st.code(summary, language=None)
+
+    st.markdown("## 🎯 Opportunity Insights")
+
+    insights, next_action = generate_opportunity_insights(selected_lead)
+
+    for item in insights:
+        st.write(item)
+
+    st.info(next_action)
 
     st.markdown("### 🤖 AI Recommendation")
 
