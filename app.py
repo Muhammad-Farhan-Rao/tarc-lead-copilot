@@ -1,3 +1,4 @@
+from src.dashboard.filters import apply_filters
 from src.lead_intelligence.opportunity_insights import generate_opportunity_insights
 from src.lead_intelligence.executive_summary import generate_executive_summary
 from datetime import datetime
@@ -115,55 +116,7 @@ if st.session_state.processed_df is not None:
 
     show_weak_leads(df)
 
-    priority_filter = st.selectbox(
-
-        "Filter by Priority",
-
-        [
-            "All",
-            "High Priority",
-            "Good Lead",
-            "Needs More Research",
-            "Low Priority"
-        ]
-    )
-    research_filter = st.selectbox(
-        "Research Completion",
-        [
-            "All",
-            "100%",
-            "75%",
-            "50%",
-            "25%"
-        ]
-    )
-
-
-    # -----------------------------
-    # Search
-    # -----------------------------
-    search = st.text_input(
-        "🔍 Search Company Name"
-    )
-
-    filtered_df = df
-    if research_filter != "All":
-        percentage = int(research_filter.replace("%", ""))
-
-        filtered_df = filtered_df[
-            filtered_df["Research Complete %"] == percentage
-            ]
-
-    if priority_filter != "All":
-        filtered_df = filtered_df[
-            filtered_df["Lead Priority"] == priority_filter
-            ]
-
-    if search:
-        filtered_df = filtered_df[
-            filtered_df["Company Name"]
-            .str.contains(search, case=False, na=False)
-        ]
+    filtered_df = apply_filters(df)
 
     display_columns = [
         "Company Name",
