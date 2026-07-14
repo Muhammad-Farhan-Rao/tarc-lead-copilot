@@ -1,3 +1,4 @@
+from src.lead_intelligence.executive_summary import generate_executive_summary
 from datetime import datetime
 from src.dashboard.sidebar import show_sidebar
 from src.export.pdf_export import export_pdf
@@ -229,6 +230,21 @@ if st.session_state.processed_df is not None:
         "**Research Complete:**",
         f"{selected_lead['Research Complete %']}%"
     )
+
+    st.markdown("## 📊 Executive Lead Summary")
+
+    summary = generate_executive_summary(selected_lead)
+
+    if selected_lead["Lead Score"] >= 90:
+        st.success("🟢 Premium Business Opportunity")
+
+    elif selected_lead["Lead Score"] >= 75:
+        st.warning("🟡 Good Business Opportunity")
+
+    else:
+        st.error("🔴 Limited Business Opportunity")
+
+    st.code(summary, language=None)
 
     st.markdown("### 🤖 AI Recommendation")
 
