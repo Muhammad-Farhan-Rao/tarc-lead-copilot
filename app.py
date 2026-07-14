@@ -2,7 +2,11 @@ from datetime import datetime
 from src.dashboard.sidebar import show_sidebar
 from src.export.pdf_export import export_pdf
 from src.export.excel_export import export_excel
-from src.dashboard.tables import show_top_leads
+from src.dashboard.tables import (
+    show_top_leads,
+    show_ready_leads,
+    show_weak_leads
+)
 from src.scoring.engine import explain_score
 from src.dashboard.charts import show_charts
 from src.dashboard.metrics import show_metrics
@@ -79,6 +83,7 @@ if uploaded_file is not None:
 
 
             st.success("✅ Analysis Completed Successfully!")
+
 if st.session_state.processed_df is not None:
     df = st.session_state.processed_df
 
@@ -103,6 +108,10 @@ if st.session_state.processed_df is not None:
     show_charts(df)
 
     show_top_leads(df)
+
+    show_ready_leads(df)
+
+    show_weak_leads(df)
 
     priority_filter = st.selectbox(
 
@@ -168,8 +177,6 @@ if st.session_state.processed_df is not None:
 
     st.success(f"Showing {len(filtered_df)} lead(s)")
 
-    st.write(df.columns)
-
     st.dataframe(filtered_df[display_columns])
 
     st.subheader("📋 Lead Details")
@@ -195,6 +202,34 @@ if st.session_state.processed_df is not None:
 
     st.table(score_df)
 
+    st.markdown("### ✅ Verification")
+
+    status = selected_lead["Verification Status"]
+
+    if status == "🟢 Verified":
+        st.success(status)
+
+    elif status == "🟡 Pending":
+        st.warning(status)
+
+    else:
+        st.error(status)
+
+    st.write(
+        "**Confidence Score:**",
+        f"{selected_lead['Confidence Score']}%"
+    )
+
+    st.write(
+        "**Evidence:**",
+        selected_lead["Evidence Count"]
+    )
+
+    st.write(
+        "**Research Complete:**",
+        f"{selected_lead['Research Complete %']}%"
+    )
+
     st.markdown("### 🤖 AI Recommendation")
 
     st.write(
@@ -206,6 +241,16 @@ if st.session_state.processed_df is not None:
         "**Lead Status:**",
         selected_lead["Lead Status"]
     )
+
+    evidence = selected_lead["Evidence"]
+    st.progress(evidence / 5)
+
+    st.write(f"{evidence} / 5 pieces of evidence found")
+    st.write("### 📂 Research Evidence")
+
+    st.progress(evidence / 5)
+
+    st.write(f"{evidence} / 5 pieces of evidence found")
 
     st.write(
         "**Reason:**",
@@ -291,6 +336,40 @@ if st.session_state.processed_df is not None:
         height=180
     )
 
+    st.markdown("---")
+    st.subheader("📖 Scoring Methodology")
+
+    st.info("""
+    ### How Lead Scores Are Calculated
+
+    The lead score is calculated using business relevance and research quality.
+
+    **Scoring Factors**
+
+    • Industry Match
+    • Playable Ads Potential
+    • HTML5 / WebGL Relevance
+    • Company Size
+    • AI Service Match
+    • Research Completeness
+    • Verified Business Signals
+
+    The confidence score is calculated separately based on verified research evidence:
+
+    • Company Website
+    • Contact Name
+    • Contact LinkedIn
+    • Recent Activity
+    • Source URL
+
+    Higher confidence means the lead has stronger supporting evidence and is more suitable for outreach.
+    """)
+
+    st.caption(
+        "Lead Score measures business potential. "
+        "Confidence Score measures research quality."
+    )
+
     # Save processed data
     output_file = "data/sample-output.csv"
     df.to_csv(output_file, index=False)
@@ -333,9 +412,13 @@ if st.session_state.processed_df is not None:
     st.markdown("---")
 
     st.caption(
-        f"Last Updated: {datetime.now().strftime('%d %b %Y %I:%M %p')}"
-    )
+        """
+    TARC Lead Qualification Copilot
 
-    st.caption(
-        "Developed by Muhammad Farhan | AI-Powered Lead Intelligence Platform"
+    Version 2.1
+
+    Developed by Rao Farhan
+
+    Powered by Python • Pandas • Streamlit
+    """
     )

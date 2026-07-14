@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7f635186-14d3-41a8-b0de-dae818afde1e" name="Changes" comment="Added lead status system and Top 10 dashboard">
+    <list default="true" id="7f635186-14d3-41a8-b0de-dae818afde1e" name="Changes" comment="Redesigned dashboard with reusable layout and improved UX">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/data/sample-output.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/sample-output.csv" afterDir="false" />
@@ -139,7 +139,15 @@
       <option name="project" value="LOCAL" />
       <updated>1783870369403</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Redesigned dashboard with reusable layout and improved UX">
+      <option name="closed" value="true" />
+      <created>1783887701080</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1783887701080</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -149,6 +157,7 @@
     <MESSAGE value="Created reusable dashboard charts module" />
     <MESSAGE value="Implemented explainable scoring engine" />
     <MESSAGE value="Added lead status system and Top 10 dashboard" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added lead status system and Top 10 dashboard" />
+    <MESSAGE value="Redesigned dashboard with reusable layout and improved UX" />
+    <option name="LAST_COMMIT_MESSAGE" value="Redesigned dashboard with reusable layout and improved UX" />
   </component>
 </project>
