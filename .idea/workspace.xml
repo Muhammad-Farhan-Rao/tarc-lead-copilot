@@ -6,10 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="7f635186-14d3-41a8-b0de-dae818afde1e" name="Changes" comment="Redesigned dashboard with reusable layout and improved UX">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/sample-output.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/sample-output.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ai_analyzer.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/ai_analyzer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/processor.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/processor.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
