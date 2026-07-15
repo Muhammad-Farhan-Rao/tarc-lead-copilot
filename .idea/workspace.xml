@@ -4,7 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7f635186-14d3-41a8-b0de-dae818afde1e" name="Changes" comment="Redesigned dashboard with reusable layout and improved UX" />
+    <list default="true" id="7f635186-14d3-41a8-b0de-dae818afde1e" name="Changes" comment="Redesigned dashboard with reusable layout and improved UX">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/reports/leads.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/reports/leads.xlsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/reports/report.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/reports/report.pdf" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
