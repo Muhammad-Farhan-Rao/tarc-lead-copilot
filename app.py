@@ -178,7 +178,7 @@ if st.session_state.processed_df is not None:
         """
     TARC Lead Qualification Copilot
 
-    Version 2.1
+    Version 2.3
 
     Developed by Rao Farhan
 
