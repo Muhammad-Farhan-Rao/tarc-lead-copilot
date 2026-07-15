@@ -1,18 +1,17 @@
+import streamlit as st
+
 from src.config import (
     HIGH_PRIORITY_SCORE,
     GOOD_PRIORITY_SCORE,
     MAX_EVIDENCE
 )
-import streamlit as st
-import pandas as pd
-
-from src.scoring.engine import explain_score
 from src.lead_intelligence.executive_summary import (
     generate_executive_summary
 )
 from src.lead_intelligence.opportunity_insights import (
     generate_opportunity_insights
 )
+from src.scoring.engine import explain_score
 
 
 def show_lead_details(filtered_df):

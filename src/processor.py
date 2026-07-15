@@ -1,11 +1,11 @@
+from src.ai_analyzer import analyze_lead
 from src.config import (
     HIGH_PRIORITY_SCORE,
-    GOOD_PRIORITY_SCORE,
-    MAX_EVIDENCE
+    GOOD_PRIORITY_SCORE
 )
-from src.research.confidence import calculate_confidence
 from src.lead_scorer import calculate_score, get_priority
-from src.ai_analyzer import analyze_lead
+from src.research.confidence import calculate_confidence
+
 
 def research_complete(row):
     """
