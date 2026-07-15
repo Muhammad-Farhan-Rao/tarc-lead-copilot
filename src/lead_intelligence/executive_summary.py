@@ -1,3 +1,7 @@
+from src.config import (
+    HIGH_PRIORITY_SCORE,
+    GOOD_PRIORITY_SCORE
+)
 def generate_executive_summary(lead):
     """
     Generate a professional executive summary for a lead.
@@ -27,13 +31,13 @@ def generate_executive_summary(lead):
     # Opportunity
     # -------------------------
 
-    if score >= 90:
+    if score >= HIGH_PRIORITY_SCORE:
         opportunity = "★★★★★ Excellent"
 
-    elif score >= 80:
+    elif score >= GOOD_PRIORITY_SCORE:
         opportunity = "★★★★☆ High"
 
-    elif score >= 70:
+    elif score >= 60:
         opportunity = "★★★☆☆ Medium"
 
     else:

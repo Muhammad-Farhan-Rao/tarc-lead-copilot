@@ -1,3 +1,8 @@
+from src.config import (
+    HIGH_PRIORITY_SCORE,
+    GOOD_PRIORITY_SCORE,
+    MAX_EVIDENCE
+)
 import streamlit as st
 import pandas as pd
 
@@ -73,10 +78,10 @@ def show_lead_details(filtered_df):
 
     summary = generate_executive_summary(selected_lead)
 
-    if selected_lead["Lead Score"] >= 90:
+    if selected_lead["Lead Score"] >= HIGH_PRIORITY_SCORE:
         st.success("🟢 Premium Business Opportunity")
 
-    elif selected_lead["Lead Score"] >= 75:
+    elif selected_lead["Lead Score"] >= GOOD_PRIORITY_SCORE:
         st.warning("🟡 Good Business Opportunity")
 
     else:
@@ -108,10 +113,10 @@ def show_lead_details(filtered_df):
     evidence = selected_lead["Evidence"]
     st.progress(evidence / 5)
 
-    st.write(f"{evidence} / 5 pieces of evidence found")
+    st.write(f"{evidence} / {MAX_EVIDENCE} pieces of evidence found")
     st.write("### 📂 Research Evidence")
 
-    st.progress(evidence / 5)
+    st.progress(evidence / MAX_EVIDENCE)
 
     st.write(f"{evidence} / 5 pieces of evidence found")
 

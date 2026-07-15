@@ -1,3 +1,8 @@
+from src.config import (
+    HIGH_PRIORITY_SCORE,
+    GOOD_PRIORITY_SCORE,
+    MAX_EVIDENCE
+)
 from src.research.confidence import calculate_confidence
 from src.lead_scorer import calculate_score, get_priority
 from src.ai_analyzer import analyze_lead
@@ -58,10 +63,11 @@ def process_leads(df):
 
     def get_lead_status(score):
 
-        if score >= 90:
+        if score >= HIGH_PRIORITY_SCORE:
             return "🟢 Ready for Outreach"
 
-        elif score >= 70:
+
+        elif score >= GOOD_PRIORITY_SCORE:
             return "🟡 Needs More Research"
 
         return "🔴 Weak Lead"
@@ -117,10 +123,11 @@ def process_leads(df):
         axis=1
     )
 
-    df["Evidence Count"] = (
-            df["Evidence"].astype(str) + "/5"
-    )
+    from src.config import MAX_EVIDENCE
 
+    df["Evidence Count"] = (
+        df["Evidence"].astype(str) + f"/{MAX_EVIDENCE}"
+    )
     # Confidence Score
 
     df["Confidence Score"] = df.apply(
