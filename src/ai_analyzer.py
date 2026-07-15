@@ -131,25 +131,46 @@ def analyze_lead(lead):
     # Outreach Content
     # -----------------------------------
 
+    product_text = (
+        f"your product '{product}'"
+        if product else
+        "your products"
+    )
+
+    activity_text = (
+        f"I noticed your recent activity: {activity}. "
+        if activity else
+        ""
+    )
+
     linkedin = (
-        f"Hi, I came across {company} and was impressed by your work. "
-        f"I'd love to connect and explore how TARC could support your team."
+        f"Hi! {activity_text}"
+        f"I've been learning about {company} and {product_text}. "
+        f"TARC helps game and digital companies improve acquisition through "
+        f"playable ads and creative strategy. "
+        f"I'd love to connect and exchange ideas."
     )
 
     followup = (
-        f"Hi, just following up on my previous message. "
-        f"I believe TARC could provide value to {company}'s growth initiatives."
+        f"Hi! Just following up regarding my previous message. "
+        f"I believe there could be opportunities for TARC to support "
+        f"{company}'s growth through creative optimization and playable ads."
     )
 
-    subject = f"Partnership Opportunity for {company}"
+    subject = (
+        f"Idea for {company}'s User Acquisition Strategy"
+    )
 
     email = (
         f"Hello,\n\n"
-        f"I recently came across {company} and wanted to introduce TARC.\n\n"
-        f"We help companies improve user acquisition through creative strategy "
-        f"and playable advertising solutions.\n\n"
-        f"If you're interested, I'd be happy to schedule a brief discussion.\n\n"
-        f"Best regards"
+        f"{activity_text}"
+        f"I've been researching {company} and was particularly interested in "
+        f"{product_text}.\n\n"
+        f"TARC specializes in playable advertising, creative strategy, and "
+        f"user acquisition solutions for digital products and games.\n\n"
+        f"If you're exploring ways to improve campaign performance, "
+        f"I'd be happy to schedule a brief conversation.\n\n"
+        f"Best regards,"
     )
 
     return {
