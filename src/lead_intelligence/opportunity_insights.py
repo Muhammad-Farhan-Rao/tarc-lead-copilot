@@ -53,24 +53,25 @@ def generate_opportunity_insights(lead):
         insights.append("⚠ No source URL available.")
 
     # Next Action
-        # Next Action
-        if (
-                score >= HIGH_PRIORITY_SCORE
-                and confidence >= HIGH_CONFIDENCE
-        ):
-            next_action = (
-                "Recommended Next Action:\n"
-                "Send a personalized LinkedIn request followed by a cold email."
-            )
+    if (
+            score >= HIGH_PRIORITY_SCORE
+            and confidence >= HIGH_CONFIDENCE
+    ):
+        next_action = (
+            "Recommended Next Action:\n"
+            "Send a personalized LinkedIn request followed by a cold email."
+        )
 
-        elif score >= GOOD_PRIORITY_SCORE:
-            next_action = (
-                "Recommended Next Action:\n"
-                "Research the company further before beginning outreach."
-            )
+    elif score >= GOOD_PRIORITY_SCORE:
+        next_action = (
+            "Recommended Next Action:\n"
+            "Research the company further before beginning outreach."
+        )
 
-        else:
-            next_action = (
-                "Recommended Next Action:\n"
-                "Keep this lead in the database for future review."
-            )
+    else:
+        next_action = (
+            "Recommended Next Action:\n"
+            "Keep this lead in the database for future review."
+        )
+
+    return insights, next_action

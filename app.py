@@ -1,8 +1,5 @@
 from src.dashboard.lead_details import show_lead_details
 from src.dashboard.filters import apply_filters
-from src.lead_intelligence.opportunity_insights import generate_opportunity_insights
-from src.lead_intelligence.executive_summary import generate_executive_summary
-from datetime import datetime
 from src.dashboard.sidebar import show_sidebar
 from src.export.pdf_export import export_pdf
 from src.export.excel_export import export_excel
@@ -11,11 +8,9 @@ from src.dashboard.tables import (
     show_ready_leads,
     show_weak_leads
 )
-from src.scoring.engine import explain_score
 from src.dashboard.charts import show_charts
 from src.dashboard.metrics import show_metrics
 from src.processor import process_leads
-import matplotlib.pyplot as plt
 import streamlit as st
 import pandas as pd
 
@@ -135,16 +130,6 @@ if st.session_state.processed_df is not None:
 
     st.dataframe(filtered_df[display_columns])
 
-    st.subheader("📋 Lead Details")
-
-    selected_company = st.selectbox(
-        "Select a company",
-        filtered_df["Company Name"]
-    )
-
-    selected_lead = filtered_df[
-        filtered_df["Company Name"] == selected_company
-        ].iloc[0]
 
     show_lead_details(filtered_df)
 
